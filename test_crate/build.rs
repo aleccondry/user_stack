@@ -4,7 +4,7 @@ use std::{env, fs};
 use anyhow::{Context, Result, anyhow};
 use serde::Deserialize;
 
-const INCLUDE_DIR: &str = "../system/include";
+const INCLUDE_DIR: &str = "../bindings/include";
 
 fn main() -> Result<()> {
     generate_bindings()?;
@@ -22,7 +22,7 @@ fn main() -> Result<()> {
 
     // Determine the cargo target directory and initialize the path to store the exported headers.
     let header_out_dir = out_dir.join("../../ubx-export/include/ota/lib.h");
-    
+
     // Generate Rust FFI bindings.
     generate_rust_bindings(&crate_dir, &header_out_dir)?;
 

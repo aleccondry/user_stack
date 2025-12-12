@@ -1,4 +1,4 @@
-SAMPLE_NAME = standalone
+SAMPLE_NAME = user_stack
 BUILD_DIR ?= ./build
 CURR_TEST ?= callbacks
 VERBOSE ?= 0

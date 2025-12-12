@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(standalone LANGUAGES C)
+project(user_stack LANGUAGES C)
 
 set(SOURCE_FILES src/main.c)
 
@@ -25,15 +25,15 @@ else()
 endif()
 
 # Build bindings
-add_subdirectory(../system/${CURR_TEST} ${CMAKE_CURRENT_BINARY_DIR}/bindings)
+add_subdirectory(../bindings/${CURR_TEST} ${CMAKE_CURRENT_BINARY_DIR}/bindings)
 
 # Build your executable
-add_executable(standalone ${SOURCE_FILES})
+add_executable(user_stack ${SOURCE_FILES})
 
 # Add the Rust lib as a dependency and link files.
-add_dependencies(standalone rust_src_lib)
-target_include_directories(standalone PRIVATE ${RUST_LIB_INCLUDE_DIR})
-target_link_libraries(standalone PRIVATE ${RUST_LIB_OUTPUT})
+add_dependencies(user_stack rust_src_lib)
+target_include_directories(user_stack PRIVATE ${RUST_LIB_INCLUDE_DIR})
+target_link_libraries(user_stack PRIVATE ${RUST_LIB_OUTPUT})
 
 # Place final binary into ./build.
-set_target_properties(standalone PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/build)
+set_target_properties(user_stack PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/build)
