@@ -146,7 +146,7 @@ make CURR_TEST=callbacks
 
 All three patterns achieve the same goal (overriding FFI functions) through different mechanisms, each with its own tradeoffs.
 
-# FFI Override Pattern Comparison
+## FFI Override Pattern Comparison
 
 | **Criteria** | **Compiler Override (Weak Symbols)** | **Callbacks (VTables)** | **Compiler Selection (Conditional Compilation)** |
 |--------------|--------------------------------------|-------------------------|--------------------------------------------------|
