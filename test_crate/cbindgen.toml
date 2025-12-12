@@ -1,0 +1,7 @@
+language = "C"
+header = "/* C Bindings from the Rust Library */"
+pragma_once = true
+
+[parse]
+parse_deps = true
+include = ["bindings"]
